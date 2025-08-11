@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Safety Culture & HACCP Implementation Symposium</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #009639 0%, #008751 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M25,30 L75,30 L75,70 L25,70 Z" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
+            background-size: 100px 100px;
+            opacity: 0.3;
+        }
+        .nigerian-colors {
+            display: flex;
+            height: 10px;
+        }
+        .nigerian-colors div {
+            flex: 1;
+        }
+        .green {
+            background-color: #008751;
+        }
+        .white {
+            background-color: #ffffff;
+        }
+        h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        h2 {
+            margin: 5px 0 0;
+            font-size: 22px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+        .date-location {
+            background-color: rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            padding: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .date-location div {
+            display: flex;
+            align-items: center;
+        }
+        .date-location svg {
+            margin-right: 8px;
+        }
+        .content {
+            padding: 20px;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        h3 {
+            color: #008751;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+        li::before {
+            content: "";
+            position: absolute;
+            left: -18px;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            background-color: #008751;
+            border-radius: 50%;
+        }
+        .workshop-item {
+            display: flex;
+            margin-bottom: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .time {
+            background-color: #008751;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            min-width: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .workshop-details {
+            padding: 15px;
+            flex-grow: 1;
+        }
+        .workshop-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .cta {
+            background-color: #008751;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 0 0 5px 5px;
+        }
+        .register-button {
+            display: inline-block;
+            background-color: white;
+            color: #008751;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .register-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        .sponsors {
+            margin-top: 20px;
+            text-align: center;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+        }
+        .sponsors p {
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #666;
+        }
+        .sponsor-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .sponsor-logo {
+            width: 80px;
+            height: 80px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: #666;
+            font-size: 12px;
+            text-align: center;
+        }
+        .food-icon {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            opacity: 0.05;
+            z-index: 1;
+        }
+        .icon1 {
+            top: 50px;
+            left: -50px;
+            transform: rotate(-15deg);
+        }
+        .icon2 {
+            bottom: 30px;
+            right: -40px;
+            transform: rotate(20deg);
+        }
+        @media (max-width: 600px) {
+            .header {
+                padding: 20px 15px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            h2 {
+                font-size: 18px;
+            }
+            .date-location {
+                font-size: 16px;
+            }
+            .workshop-item {
+                flex-direction: column;
+            }
+            .time {
+                min-width: auto;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nigerian-colors">
+            <div class="green"></div>
+            <div class="white"></div>
+            <div class="green"></div>
+        </div>
+        <div class="header">
+            <h1>Food Safety Culture & HACCP Implementation Symposium</h1>
+            <h2>For Nigerian Local Restaurants</h2>
+        </div>
+        
+        <div class="date-location">
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                September 15, 2025
+            </div>
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Transcorp Hilton, Abuja
+            </div>
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                8:00 AM - 5:00 PM
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h3>About the Symposium</h3>
+                <p>Join us for a groundbreaking one-day symposium and workshop focused on building food safety culture and implementing practical HACCP systems in Nigerian local restaurants. This event brings together government agencies, restaurant owners, food handlers, and industry experts to address Nigeria's unique food safety challenges with actionable solutions.</p>
+            </div>
+            
+            <div class="section">
+                <h3>Why Attend?</h3>
+                <ul>
+                    <li>Learn simplified HACCP principles tailored for Nigerian restaurant settings</li>
+                    <li>Discover practical methods to build food safety culture with limited resources</li>
+                    <li>Network with key stakeholders in Nigeria's food service sector</li>
+                    <li>Gain hands-on experience through interactive workshops</li>
+                    <li>Receive comprehensive resource materials and ongoing support</li>
+                    <li>Enhance your restaurant's reputation and customer confidence</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>Program Highlights</h3>
+                
+                <div class="workshop-item">
+                    <div class="time">8:00 - 9:00</div>
+                    <div class="workshop-details">
+                        <div class="workshop-title">Registration & Welcome</div>
+                        <div class="workshop-description">Opening ceremony with key government representatives</div>
+                    </div>
+                </div>
+                
+                <div class="workshop-item">
+                    <div class="time">9:00 - 10:00</div>
+                    <div class="workshop-details">
+                        <div class="workshop-title">Situation Analysis</div>
+                        <div class="workshop-description">Current state of food safety in Nigerian restaurants</div>
+                    </div>
+                </div>
+                
+                <div class="workshop-item">
+                    <div class="time">10:00 - 11:00</div>
+                    <div class="workshop-details">
+                        <div class="workshop-title">Food Safety Culture Fundamentals</div>
+                        <div class="workshop-description">Building a culture beyond mere compliance</div>
+                    </div>
+                </div>
+                
+                <div class="workshop-item">
+                    <div class="time">11:00 - 12:00</div>
+                    <div class="workshop-details">
+                        <div class="workshop-title">Simplified HACCP for Local Restaurants</div>
+                        <div class="workshop-description">Practical HACCP implementation with limited resources</div>
+                    </div>
+                </div>
+                
+                <div class="workshop-item">
+                    <div class="time">12:00 - 1:00</div>
+                    <div class="workshop-details">
+                        <div class="workshop-title">Networking Lunch</div>
+                        <div class="workshop-description">Safe food handling demonstration</div>
+                    </div>
+                </div>
+                
+                <div class="workshop-item">
+                    <div class="time">1:00 - 3:00</div>
+                    <div class="workshop-details">
+                        <div class="workshop-title">Practical Workshops</div>
+                        <div class="workshop-description">Hazard identification, critical control points, and documentation for Nigerian dishes</div>
+                    </div>
+                </div>
+                
+                <div class="workshop-item">
+                    <div class="time">3:00 - 4:00</div>
+                    <div class="workshop-details">
+                        <div class="workshop-title">Action Planning</div>
+                        <div class="workshop-description">Developing personalized implementation plans</div>
+                    </div>
+                </div>
+                
+                <div class="workshop-item">
+                    <div class="time">4:00 - 5:00</div>
+                    <div class="workshop-details">
+                        <div class="workshop-title">Closing Session</div>
+                        <div class="workshop-description">Next steps and commitments</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Who Should Attend?</h3>
+                <ul>
+                    <li>Local restaurant owners and managers</li>
+                    <li>Food handlers and kitchen staff</li>
+                    <li>Street food vendors</li>
+                    <li>Government officials from relevant agencies</li>
+                    <li>Food safety consultants and trainers</li>
+                    <li>Representatives from food supplier organizations</li>
+                </ul>
+            </div>
+            
+            <div class="sponsors">
+                <p>Supported By</p>
+                <div class="sponsor-logos">
+                    <div class="sponsor-logo">NAFDAC</div>
+                    <div class="sponsor-logo">Federal Ministry of Health</div>
+                    <div class="sponsor-logo">Restaurant Association</div>
+                    <div class="sponsor-logo">WHO</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cta">
+            <h3 style="color: white; border-bottom: none;">Secure Your Spot Today!</h3>
+            <p>Limited seats available. Registration includes lunch, resource materials, and 6 months of follow-up support.</p>
+            <a href="#" class="register-button">REGISTER NOW</a>
+        </div>
+        
+        <!-- Food icons for decoration -->
+        <svg class="food-icon icon1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M257.5 27.6c-.8-5.4-4.9-9.8-10.3-10.6c-22.1-3.1-44.6 .9-64.4 11.4l-74 39.5C89.1 78.4 73.2 94.9 63.4 115L26.7 190.6c-9.8 20.1-13 42.9-9.1 64.9l14.5 82.8c3.9 22.1 14.6 42.3 30.7 57.9l60.3 58.4c16.1 15.6 36.6 25.6 58.7 28.7l83 11.7c22.1 3.1 44.6-.9 64.4-11.4l74-39.5c19.7-10.5 35.6-27 45.4-47.2l36.7-75.5c9.8-20.1 13-42.9 9.1-64.9l-14.6-82.8c-3.9-22.1-14.6-42.3-30.7-57.9L388.9 57.5c-16.1-15.6-36.6-25.6-58.7-28.7L257.5 27.6zM396.2 96.1c11.9 11.5 19.7 26.5 22.3 42.9l13.5 77.3c2.7 15.6 .9 31.8-5.3 46.3l-33.8 70c-6.3 14.4-16.6 26.4-30 34.6l-67.8 36.2c-13.4 7.2-28.8 10-44.1 8.1L172.8 402c-15.3-2.2-29.9-9.2-41.8-20.7L65.5 314c-11.9-11.5-19.6-26.5-22.3-42.9L28.7 193.7c-2.7-15.6-.9-31.8 5.3-46.3l33.8-70c6.3-14.4 16.6-26.4 30-34.6l67.8-36.2c13.4-7.2 28.8-10 44.1-8.1l76.1 9.4c15.3 2.2 29.9 9.2 41.8 20.7l68.5 67.5z"/>
+        </svg>
+        
+        <svg class="food-icon icon2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <path d="M416 0C400 0 288 32 288 176V288c0 35.3 28.7 64 64 64h32V480c0 17.7 14.3 32 32 32s32-14.3 32-32V352 240 32c0-17.7-14.3-32-32-32zM64 16C64 7.8 57.9 1 49.7 .1S34.2 4.6 32.4 12.5L2.1 148.8C.7 155.1 0 161.5 0 167.9c0 45.9 35.1 83.6 80 87.7V480c0 17.7 14.3 32 32 32s32-14.3 32-32V255.6c44.9-4.1 80-41.8 80-87.7c0-6.4-.7-12.8-2.1-19.1L191.6 12.5c-1.8-8-9.3-13.3-17.4-12.4S160 7.8 160 16V150.2c0 5.4-4.4 9.8-9.8 9.8c-5.1 0-9.3-3.9-9.8-9L127.9 14.6C127.2 6.3 120.3 0 112 0s-15.2 6.3-15.9 14.6L83.7 151c-.5 5.1-4.7 9-9.8 9c-5.4 0-9.8-4.4-9.8-9.8V16zm48.3 152l-.3 0-.3 0 .3-.7 .3 .7z"/>
+        </svg>
+    </div>
+</body>
+</html>
